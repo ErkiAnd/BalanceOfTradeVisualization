@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { FetchDataHook } from '../WTOAPI';
 import Loading from '../Loading';
 import { getScale, FitToChart } from '../Scaling';
+import { YearRange } from '../years';
 import { CountryCodeKey, Year, Record } from '../types';
 import Line from './Line';
 import Dots from './Dots';
@@ -13,11 +14,12 @@ type TimelineProps = {
   product: string;
   year: Year;
   setYear: React.Dispatch<React.SetStateAction<Year>>;
+  range: YearRange;
 };
 
 // chartHeight refers to height of the part of the chart were the actual lines are displayed = 100
 const TimelineBalance = (props: TimelineProps) => {
-  const { country, product, setYear, year } = { ...props };
+  const { country, product, setYear, year, range } = { ...props };
   const {
     data: exportData,
     isLoading: exportIsLoading,
@@ -36,18 +38,18 @@ const TimelineBalance = (props: TimelineProps) => {
       r: country,
       p: '000',
       pc: product,
-      ps: '1995-2025',
+      ps: `${range.from}-${range.to}`,
     });
-  }, [country, product, exportSetParams]);
+  }, [country, product, range, exportSetParams]);
   useEffect(() => {
     importSetParams({
       i: 'ITS_MTV_AM',
       r: country,
       p: '000',
       pc: product,
-      ps: '1995-2025',
+      ps: `${range.from}-${range.to}`,
     });
-  }, [country, product, importSetParams]);
+  }, [country, product, range, importSetParams]);
 
   if (exportIsError || importIsError) {
     return null;

@@ -10,10 +10,16 @@ import CountryCodes from './CountryCodes';
 import TimelineBalance from './Timeline/TimelineBalance';
 import MapSingleValue from './Map/MapSingleValue';
 import SelectCategory from './SelectCategory';
+import SelectYearRange from './SelectYearRange';
+import { FIRST_YEAR, LAST_YEAR, YearRange } from './years';
 
 function App() {
   const [product, setProduct] = useState<string>('TO');
   const [year, setYear] = useState<Year>(2025);
+  const [range, setRange] = useState<YearRange>({
+    from: FIRST_YEAR,
+    to: LAST_YEAR,
+  });
   const [country, setCountry] = useState<CountryCodeKey>('208');
   const [category, setCategory] = useState<categoryT>('import');
 
@@ -84,17 +90,20 @@ function App() {
         </span>
         <CountryFlag country={country} width={32} />
       </div>
+      <SelectYearRange range={range} setRange={setRange} />
       <Timeline
         country={country}
         product={product}
         year={year}
         setYear={setYear}
+        range={range}
       />
       <TimelineBalance
         country={country}
         product={product}
         year={year}
         setYear={setYear}
+        range={range}
       />
       <p className='Hint'>
         Click a dot to display the countries&apos; individual balance of trade

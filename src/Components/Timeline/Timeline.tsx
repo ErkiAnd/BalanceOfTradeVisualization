@@ -60,11 +60,18 @@ const Timeline = (props: TimelineProps) => {
     });
   }, [country, product, range, importSetParams]);
 
-  if (exportIsError || importIsError) {
-    return null;
-  }
   if (exportIsLoading || importIsLoading) return <Loading />;
-  if (exportData.length === 0 || importData === null) return null;
+  if (
+    exportIsError ||
+    importIsError ||
+    exportData.length === 0 ||
+    importData.length === 0
+  )
+    return (
+      <div className='Timeline NoData'>
+        No trade data available for this selection.
+      </div>
+    );
   const xOffset = -75;
   const yOffset = -25;
   const unit = exportData[0].Unit;

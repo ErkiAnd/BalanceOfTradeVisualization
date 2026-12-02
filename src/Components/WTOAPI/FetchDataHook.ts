@@ -26,23 +26,24 @@ const FetchDataHook = ():FetchDataResult => {
   const [params, setParams] = useState<Query|undefined>();
 
   useEffect( () => {
-    const fetchData = async () => {
-      if (params) {
-      setIsError('');
-      setIsLoading(true)
-      let url = getUrl(params);
-      url = appendSubscriptionKey(url);
-      fetch(url).then(response => response.json())
-      .then( result => {
-            if (result.Dataset) {
-              setIsLoading(false);
-              setData(() => ([...result.Dataset]))
-      }
-    }).catch(error => setIsError(error))
-  }}
-  if (params) fetchData();
- }, [params] 
-    )
+    if (!params) return;
+    let cancelled = false; // ignore responses to outdated queries
+    setIsError('');
+    setIsLoading(true);
+    fetch(appendSubscriptionKey(getUrl(params)))
+      .then(response => response.json())
+      .then(result => {
+        if (cancelled) return;
+        setData(() => (result.Dataset ? [...result.Dataset] : []));
+        setIsLoading(false);
+      })
+      .catch(error => {
+        if (cancelled) return;
+        setIsError(String(error));
+        setIsLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, [params]);
     return {data, isLoading, isError, setParams};
 };
 

@@ -120,6 +120,12 @@ select:focus-visible {
   margin-top: 4px;
 }
 
+.NoData {
+  color: var(--muted);
+  text-align: center;
+  padding: 48px 12px;
+}
+
 .Header span {
   margin: 0;
 }

@@ -6,11 +6,11 @@ import SelectProduct from './SelectProduct';
 import { categoryT, CountryCodeKey, Year } from './types';
 import { productName } from './WTOAPI/wtoAPI';
 import CountryFlag from './CountryFlag';
-import CountryCodes from './CountryCodes';
 import MapSingleValue from './Map/MapSingleValue';
 import SelectCategory from './SelectCategory';
 import SelectYearRange from './SelectYearRange';
 import SelectYear from './SelectYear';
+import SelectCountry from './SelectCountry';
 import { FIRST_YEAR, LAST_YEAR, YearRange } from './years';
 
 function App() {
@@ -83,13 +83,13 @@ function App() {
         <SelectYear year={year} setYear={setYear} />
       </div>
       {map}
-      <div className='Header' ref={endRef}>
+      <div className='Header Selectors' ref={endRef}>
         <span>
           {`Timeline for ${productName[
             product as keyof typeof productName
-          ].toLowerCase()} in
-           ${CountryCodes.Country[country]} `}
+          ].toLowerCase()} in`}
         </span>
+        <SelectCountry country={country} setCountry={setCountry} />
         <CountryFlag country={country} width={32} />
       </div>
       <SelectYearRange range={range} setRange={setRange} />

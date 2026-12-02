@@ -114,7 +114,7 @@ const Countries = (props: CountriesProps) => {
     idx?: number
   ) => {
     const CTM = forwardRef.current?.getScreenCTM()?.inverse();
-    if (idx && CTM) {
+    if (idx !== undefined && CTM) {
       const { e: x, f: y } = CTM.translate(e.clientX, e.clientY);
       const record = records[idx];
       const infoProps: InfoProps = {

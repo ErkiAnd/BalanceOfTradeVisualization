@@ -55,7 +55,7 @@ type Query = {
   i?:string // indicator
   r?:CountryCodeKey | Array<CountryCodeKey> // reporting econom(y/ies)
   p?:CountryCodeKey // partner econom(y/ies)
-  ps?: "all" | Year | "1995-2020" // There are more options TODO
+  ps?: "all" | Year | "1995-2025" // There are more options TODO
   spc?:string
   fmt?:string // This defaults to JSON so there's no need to change that ;-)
   mode?:string // Consider trying 'codes' TODO

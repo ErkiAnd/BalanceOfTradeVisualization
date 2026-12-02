@@ -39,7 +39,7 @@ const Timeline = (props: TimelineProps) => {
       r: country,
       p: '000',
       pc: product,
-      ps: '1995-2020',
+      ps: '1995-2025',
     });
   }, [country, product, exportSetParams]);
   useEffect(() => {
@@ -48,7 +48,7 @@ const Timeline = (props: TimelineProps) => {
       r: country,
       p: '000',
       pc: product,
-      ps: '1995-2020',
+      ps: '1995-2025',
     });
   }, [country, product, importSetParams]);
 

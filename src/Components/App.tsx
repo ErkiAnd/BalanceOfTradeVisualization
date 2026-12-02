@@ -15,7 +15,7 @@ import SelectCategory from './SelectCategory';
 function App() {
   dotenv.config({ path: '../.env' });
   const [product, setProduct] = useState<string>('TO');
-  const [year, setYear] = useState<Year>(2016);
+  const [year, setYear] = useState<Year>(2025);
   const [country, setCountry] = useState<CountryCodeKey>('208');
   const [category, setCategory] = useState<categoryT>('import');
 

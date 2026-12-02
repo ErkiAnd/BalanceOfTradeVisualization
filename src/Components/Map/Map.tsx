@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unused-prop-types */
+import MissingDataPattern, { MISSING_DATA_FILL } from './MissingDataPattern';
 import React, { useEffect, useRef } from 'react';
 import ColorScaleFig from './ColorScaleFig';
 import Countries, { CountryKeys } from './Countries';
@@ -80,8 +81,16 @@ const Map = (props: MapProps) => {
           <style type='text/css' id='style6'>
             <path fillRule='evenodd' />
           </style>
+          <MissingDataPattern />
         </defs>
-        <rect x='20' y='380' width='30' height='30' fill='white' />
+        <rect
+          x='20'
+          y='380'
+          width='30'
+          height='30'
+          fill={MISSING_DATA_FILL}
+          stroke='gray'
+        />
         <text
           x='55'
           y='395'

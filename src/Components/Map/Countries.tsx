@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import chroma from 'chroma-js';
 import { CountryCodeKey, DoubleRecord } from '../types';
 import InfoBox from './InfoBox';
+import { MISSING_DATA_FILL } from './MissingDataPattern';
 import CountryCodes from '../CountryCodes';
 import CountryPaths from './CountryPaths';
 import { FitToChart, Scale } from '../Scaling';
@@ -21,7 +22,7 @@ const IrelevantCountry = (props: { country: CountryCodeKey }) => {
       id={country}
       data-id={country}
       d={d}
-      fill='white'
+      fill={MISSING_DATA_FILL}
       fillRule='evenodd'
       stroke='gray'
     />

@@ -9,6 +9,7 @@ import Line from './Line';
 import Axes from './Axes';
 import { getXInterval, VIEW_BOX } from './chartLayout';
 import Dots from './Dots';
+import Tooltip, { TooltipData } from './Tooltip';
 import HeaderBtn from './HeaderBtn';
 import colorScale from '../colorScale';
 
@@ -25,6 +26,7 @@ const Timeline = (props: TimelineProps) => {
   const { country, product, setYear, year, range } = { ...props };
   const [showExport, setShowExport] = useState<boolean>(true);
   const [showImport, setShowImport] = useState<boolean>(true);
+  const [tooltip, setTooltip] = useState<TooltipData | null>(null);
   const {
     data: exportData,
     isLoading: exportIsLoading,
@@ -103,6 +105,7 @@ const Timeline = (props: TimelineProps) => {
               data={exportData}
               year={year}
               setYear={setYear}
+              onHover={setTooltip}
             />
           </>
         ) : null}
@@ -122,6 +125,7 @@ const Timeline = (props: TimelineProps) => {
               data={importData}
               year={year}
               setYear={setYear}
+              onHover={setTooltip}
             />
           </>
         ) : null}
@@ -141,6 +145,7 @@ const Timeline = (props: TimelineProps) => {
           text='Import'
           color={colorScale.colors(2)[0]}
         />
+        {tooltip ? <Tooltip {...tooltip} /> : null}
       </svg>
     </div>
   );

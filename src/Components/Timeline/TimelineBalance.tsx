@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unused-prop-types */
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FetchDataHook } from '../WTOAPI';
 import Loading from '../Loading';
 import { getCoveringScale } from '../Scaling';
@@ -9,6 +9,7 @@ import Line from './Line';
 import Axes from './Axes';
 import { getXInterval, VIEW_BOX } from './chartLayout';
 import Dots from './Dots';
+import Tooltip, { TooltipData } from './Tooltip';
 import mergeRecords from '../mergeRecords';
 
 type TimelineProps = {
@@ -22,6 +23,7 @@ type TimelineProps = {
 // chartHeight refers to height of the part of the chart were the actual lines are displayed = 100
 const TimelineBalance = (props: TimelineProps) => {
   const { country, product, setYear, year, range } = { ...props };
+  const [tooltip, setTooltip] = useState<TooltipData | null>(null);
   const {
     data: exportData,
     isLoading: exportIsLoading,
@@ -134,8 +136,10 @@ const TimelineBalance = (props: TimelineProps) => {
             data={records}
             year={year}
             setYear={setYear}
+            onHover={setTooltip}
           />
         </>
+        {tooltip ? <Tooltip {...tooltip} /> : null}
       </svg>
     </div>
   );

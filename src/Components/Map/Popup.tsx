@@ -41,7 +41,7 @@ const Popup = (props: PopupProps) => {
         x={5}
         y={40}
         fontSize='3'
-        textAnchor='right'
+        textAnchor='start'
         dominantBaseline='text-before-edge'
       >
         {`Mio. USD ${record.Value}`}

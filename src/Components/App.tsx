@@ -1,5 +1,4 @@
 /* eslint-disable react/no-unused-prop-types */
-import dotenv from 'dotenv';
 import React, { useEffect, useRef, useState } from 'react';
 import Timeline from './Timeline';
 import Map from './Map';
@@ -13,7 +12,6 @@ import MapSingleValue from './Map/MapSingleValue';
 import SelectCategory from './SelectCategory';
 
 function App() {
-  dotenv.config({ path: '../.env' });
   const [product, setProduct] = useState<string>('TO');
   const [year, setYear] = useState<Year>(2025);
   const [country, setCountry] = useState<CountryCodeKey>('208');

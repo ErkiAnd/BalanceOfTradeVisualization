@@ -90,7 +90,7 @@ const Info = (props: InfoProps) => {
       <text
         x={5 + x}
         y={5 + y}
-        textAnchor='left'
+        textAnchor='start'
         fontSize='30'
         fontWeight='bold'
         fill='black'
@@ -103,7 +103,7 @@ const Info = (props: InfoProps) => {
       <text
         x={5 + x}
         y={50 + y}
-        textAnchor='left'
+        textAnchor='start'
         fontSize='20'
         stroke='none'
         fill='black'

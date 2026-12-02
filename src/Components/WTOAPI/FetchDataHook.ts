@@ -8,13 +8,8 @@ export const getUrl = (query:Query):string => {
 }
 
 const appendSubscriptionKey = (url:string) => {
-  let apiKey:string;
-    if (process && process.env && process.env.REACT_APP_API_KEY){
-      apiKey = process.env.REACT_APP_API_KEY;
-    } else {
-      apiKey = "None"
-    }
-    return `${url}subscription-key=${apiKey}`; 
+  const apiKey = process.env.REACT_APP_API_KEY || "None";
+  return `${url}subscription-key=${apiKey}`;
 }
 
 type FetchDataResult = {

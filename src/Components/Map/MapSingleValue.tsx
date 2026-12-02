@@ -60,7 +60,7 @@ const MapSingleValue = (props: MapSingleValueProps) => {
           x='55'
           y='395'
           dominantBaseline='middle'
-          textAnchor='left'
+          textAnchor='start'
           fontSize='20'
           stroke='none'
           fill='black'

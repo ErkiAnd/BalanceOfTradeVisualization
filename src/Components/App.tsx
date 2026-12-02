@@ -64,6 +64,12 @@ function App() {
 
   return (
     <div className='App'>
+      <header>
+        <h1 className='Title'>Balance of Trade</h1>
+        <p className='Subtitle'>
+          Merchandise trade by country, 1995–2025. Source: WTO.
+        </p>
+      </header>
       <div className='Selectors' ref={startRef}>
         <span> Showing </span>
         <SelectCategory category={category} setCategory={setCategory} />
@@ -92,7 +98,7 @@ function App() {
         year={year}
         setYear={setYear}
       />
-      <p>
+      <p className='Hint'>
         Click a dot to display the countries&apos; individual balance of trade
         at the given year on the map.
       </p>

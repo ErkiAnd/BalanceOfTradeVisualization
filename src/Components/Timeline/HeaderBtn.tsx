@@ -21,7 +21,7 @@ const HeaderBtn = (props: HeaderBtnProps) => {
   return (
     <g onClick={(e) => handleClick(e)}>
       <rect
-        stroke='gray'
+        stroke="#c5cce0"
         width='70'
         height={height}
         y={y - height}

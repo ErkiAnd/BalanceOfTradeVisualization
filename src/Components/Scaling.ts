@@ -64,3 +64,28 @@ export const FitToChart = (value:number, chartHeight:number, scale:Scale) => {
     const scalar = chartHeight/scale.range;
     return chartHeight - (value - scale.min) * scalar;
 }
+
+/**
+ * Scale for line charts: smallest "nice" interval such that `nTicks` ticks
+ * span all of the values (unlike getScale, the top tick is never below the
+ * largest value).
+ */
+export const getCoveringScale = (values:Array<number>, nTicks:number = 5):Scale => {
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    const niceSteps = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 7.5];
+    const span = Math.max(max - min, Math.abs(max), 1);
+    const startExp = Math.floor(Math.log10(span / (nTicks - 1))) - 1;
+    for (let exp = startExp; exp < startExp + 8; exp += 1) {
+        for (const step of niceSteps) {
+            const interval = step * 10 ** exp;
+            const scaleMin = Math.floor(min / interval) * interval;
+            if (scaleMin + (nTicks - 1) * interval >= max) {
+                const ticks = Array(nTicks).fill(0).map((_, idx) => scaleMin + idx * interval);
+                return { ticks, min: ticks[0], max: ticks[nTicks - 1], range: ticks[nTicks - 1] - ticks[0], interval };
+            }
+        }
+    }
+    const ticks = [min, max];
+    return { ticks, min, max, range: max - min || 1, interval: max - min };
+}

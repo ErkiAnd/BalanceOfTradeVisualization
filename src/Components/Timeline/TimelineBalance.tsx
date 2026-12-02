@@ -2,10 +2,12 @@
 import React, { useEffect } from 'react';
 import { FetchDataHook } from '../WTOAPI';
 import Loading from '../Loading';
-import { getScale, FitToChart } from '../Scaling';
+import { getCoveringScale } from '../Scaling';
 import { YearRange } from '../years';
 import { CountryCodeKey, Year, Record } from '../types';
 import Line from './Line';
+import Axes from './Axes';
+import { getXInterval, VIEW_BOX } from './chartLayout';
 import Dots from './Dots';
 import mergeRecords from '../mergeRecords';
 
@@ -69,48 +71,17 @@ const TimelineBalance = (props: TimelineProps) => {
       Value: record.exportValue - record.importValue,
     })
   );
-  const xOffset = -60;
+  const xOffset = -75;
   const yOffset = -25;
   const unit = exportData[0].Unit;
   const values = records.map((record) => record.Value);
   if (values.length === 0) return null;
-  const scale = getScale(values);
-  const xInterval = Math.floor(1000 / exportData.length);
-  const yAxisCoords = scale.ticks.map(
-    (value) =>
-      ` M -15, ${FitToChart(value, 100, scale)} L  -8, ${FitToChart(
-        value,
-        100,
-        scale
-      )}`
-  );
-  const yAxis = (
-    <path
-      d={yAxisCoords.reduce((a, b) => a + b)}
-      fill='none'
-      stroke='black'
-      strokeWidth='1'
-    />
-  );
-  const yLabels = scale.ticks.map((value) => (
-    <text
-      key={`yLabel${value}`}
-      textAnchor='end'
-      dominantBaseline='middle'
-      fontSize='10'
-      x='-20'
-      y={FitToChart(value, 100, scale)}
-    >
-      {value}
-    </text>
-  ));
-
+  const scale = getCoveringScale(values);
+  const xInterval = getXInterval(records.length);
   return (
     <div className='Timeline'>
       <svg
-        viewBox={`${xOffset} ${yOffset} 1060 130`}
-        preserveAspectRatio='none'
-        height='100%'
+        viewBox={VIEW_BOX}
         width='100%'
       >
         <text
@@ -124,8 +95,7 @@ const TimelineBalance = (props: TimelineProps) => {
         >
           {unit}
         </text>
-        {yAxis}
-        {yLabels}
+        <Axes scale={scale} data={records} xInterval={xInterval} />
         <g>
           <rect
             stroke='gray'

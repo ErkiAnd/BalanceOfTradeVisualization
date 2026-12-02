@@ -11,6 +11,7 @@ import TimelineBalance from './Timeline/TimelineBalance';
 import MapSingleValue from './Map/MapSingleValue';
 import SelectCategory from './SelectCategory';
 import SelectYearRange from './SelectYearRange';
+import SelectYear from './SelectYear';
 import { FIRST_YEAR, LAST_YEAR, YearRange } from './years';
 
 function App() {
@@ -79,6 +80,8 @@ function App() {
         <SelectCategory category={category} setCategory={setCategory} />
         <span> values for </span>
         <SelectProduct product={product} setProduct={setProduct} />
+        <span> in </span>
+        <SelectYear year={year} setYear={setYear} />
       </div>
       {map}
       <div className='Header' ref={endRef}>

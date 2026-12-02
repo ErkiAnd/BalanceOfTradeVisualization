@@ -7,36 +7,37 @@ type HeaderBtnProps = {
   show: boolean;
   text: string;
   color: string;
+  width?: number;
   setShow: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 const HeaderBtn = (props: HeaderBtnProps) => {
-  const { color, setShow, show, text, x, y } = { ...props };
+  const { color, setShow, show, text, x, y, width = 70 } = { ...props };
   const height = 16;
   const handleClick = (e: React.MouseEvent<SVGGElement, MouseEvent>) => {
     e.preventDefault();
     setShow(!show);
   };
-  const classes = show ? 'Button Up' : 'Button Down';
   return (
     <g onClick={(e) => handleClick(e)}>
       <rect
-        stroke="#c5cce0"
-        width='70'
+        stroke={color}
+        fill={show ? color : 'white'}
+        width={width}
         height={height}
         y={y - height}
         x={x}
         rx='5'
-        className={classes}
+        className='Button'
       />
       <text
         strokeWidth='0'
-        fill={color}
+        fill={show ? 'white' : '#6b7489'}
         fontSize='12'
         fontWeight='bold'
         textAnchor='middle'
         dominantBaseline='text-after-edge'
-        x={x + 35}
+        x={x + width / 2}
         y={y}
       >
         {text}

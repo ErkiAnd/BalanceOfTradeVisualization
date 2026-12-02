@@ -158,14 +158,6 @@ select:focus-visible {
   cursor: pointer;
 }
 
-.Button.Down {
-  fill: var(--text);
-}
-
-.Button.Up {
-  fill: var(--surface);
-}
-
 @media (max-width: 600px) {
   .App {
     padding: 16px 8px 32px;

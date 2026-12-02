@@ -7,7 +7,6 @@ import { categoryT, CountryCodeKey, Year } from './types';
 import { productName } from './WTOAPI/wtoAPI';
 import CountryFlag from './CountryFlag';
 import CountryCodes from './CountryCodes';
-import TimelineBalance from './Timeline/TimelineBalance';
 import MapSingleValue from './Map/MapSingleValue';
 import SelectCategory from './SelectCategory';
 import SelectYearRange from './SelectYearRange';
@@ -95,13 +94,6 @@ function App() {
       </div>
       <SelectYearRange range={range} setRange={setRange} />
       <Timeline
-        country={country}
-        product={product}
-        year={year}
-        setYear={setYear}
-        range={range}
-      />
-      <TimelineBalance
         country={country}
         product={product}
         year={year}

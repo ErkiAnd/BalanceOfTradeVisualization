@@ -4,7 +4,8 @@ import { FetchDataHook } from '../WTOAPI';
 import Loading from '../Loading';
 import { getCoveringScale } from '../Scaling';
 import { YearRange } from '../years';
-import { CountryCodeKey, Year } from '../types';
+import { CountryCodeKey, Record, Year } from '../types';
+import mergeRecords from '../mergeRecords';
 import Line from './Line';
 import Axes from './Axes';
 import { getXInterval, VIEW_BOX } from './chartLayout';
@@ -26,6 +27,7 @@ const Timeline = (props: TimelineProps) => {
   const { country, product, setYear, year, range } = { ...props };
   const [showExport, setShowExport] = useState<boolean>(true);
   const [showImport, setShowImport] = useState<boolean>(true);
+  const [showBalance, setShowBalance] = useState<boolean>(true);
   const [tooltip, setTooltip] = useState<TooltipData | null>(null);
   const {
     data: exportData,
@@ -66,11 +68,23 @@ const Timeline = (props: TimelineProps) => {
   const xOffset = -75;
   const yOffset = -25;
   const unit = exportData[0].Unit;
-  const values = exportData
-    .map((record) => record.Value)
-    .concat(importData.map((record) => record.Value));
+  const balanceData: Array<Record> = [];
+  mergeRecords(exportData, importData).forEach((record) => {
+    if (record.Year !== undefined)
+      balanceData.push({
+        ...record,
+        Year: record.Year,
+        Value: record.exportValue - record.importValue,
+      });
+  });
+  const values = [exportData, importData, balanceData].flatMap((records) =>
+    records.map((record) => record.Value)
+  );
   const scale = getCoveringScale(values);
   const xInterval = getXInterval(exportData.length);
+  const exportColor = colorScale.colors(2)[1];
+  const importColor = colorScale.colors(2)[0];
+  const balanceColor = '#1c2333';
   return (
     <div className='Timeline'>
       <svg
@@ -94,14 +108,14 @@ const Timeline = (props: TimelineProps) => {
             <Line
               xInterval={xInterval}
               scale={scale}
-              color={colorScale.colors(2)[1]}
+              color={exportColor}
               data={exportData}
             />
             <Dots
               xInterval={xInterval}
               category='Export'
               scale={scale}
-              color={colorScale.colors(2)[1]}
+              color={exportColor}
               data={exportData}
               year={year}
               setYear={setYear}
@@ -114,15 +128,35 @@ const Timeline = (props: TimelineProps) => {
             <Line
               xInterval={xInterval}
               scale={scale}
-              color={colorScale.colors(2)[0]}
+              color={importColor}
               data={importData}
             />
             <Dots
               xInterval={xInterval}
               category='Import'
               scale={scale}
-              color={colorScale.colors(2)[0]}
+              color={importColor}
               data={importData}
+              year={year}
+              setYear={setYear}
+              onHover={setTooltip}
+            />
+          </>
+        ) : null}
+        {showBalance ? (
+          <>
+            <Line
+              xInterval={xInterval}
+              scale={scale}
+              color={balanceColor}
+              data={balanceData}
+            />
+            <Dots
+              xInterval={xInterval}
+              category='Trade Balance'
+              scale={scale}
+              color={balanceColor}
+              data={balanceData}
               year={year}
               setYear={setYear}
               onHover={setTooltip}
@@ -135,7 +169,7 @@ const Timeline = (props: TimelineProps) => {
           setShow={setShowExport}
           show={showExport}
           text='Export'
-          color={colorScale.colors(2)[1]}
+          color={exportColor}
         />
         <HeaderBtn
           x={150}
@@ -143,7 +177,16 @@ const Timeline = (props: TimelineProps) => {
           setShow={setShowImport}
           show={showImport}
           text='Import'
-          color={colorScale.colors(2)[0]}
+          color={importColor}
+        />
+        <HeaderBtn
+          x={225}
+          y={0}
+          width={100}
+          setShow={setShowBalance}
+          show={showBalance}
+          text='Trade Balance'
+          color={balanceColor}
         />
         {tooltip ? <Tooltip {...tooltip} /> : null}
       </svg>
